@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>Stop starting from zero with AI — cognition maps</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top"><span class="wordmark-icon" aria-hidden="true">✳</span> cognition<span> / map study</span></a>
+    <a class="header-cta" href="#onboarding">Get started <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <div class="intro">
+      <svg class="hero-map" viewBox="0 0 400 320" aria-hidden="true">
+        <g class="hero-lines"><path d="M47 164 129 83 230 117 336 52 M129 83 154 229 47 164 M154 229 280 250 230 117 129 83 M280 250 350 171 230 117"/></g>
+        <g class="hero-dots"><circle cx="47" cy="164" r="7"/><circle cx="129" cy="83" r="9"/><circle cx="230" cy="117" r="13"/><circle cx="336" cy="52" r="6"/><circle cx="154" cy="229" r="7"/><circle cx="280" cy="250" r="8"/><circle cx="350" cy="171" r="6"/></g>
+      </svg>
+      <p class="eyebrow"><span></span> A DIFFERENT WAY TO THINK WITH AI</p>
+      <h1>Stop starting from<br><em>zero with AI.</em></h1>
+      <p class="intro-copy">Cognition maps save you time and make every AI conversation build on the last.</p>
+      <a class="primary-button" href="#onboarding">Get started <span aria-hidden="true">↗</span></a>
+      <p class="sample-note">Illustrative example · planning a child's birthday party</p>
+      <a class="scroll-cue" href="#problem">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <section class="problem" id="problem">
+      <div class="problem-copy">
+        <p class="eyebrow">SOUND FAMILIAR?</p>
+        <h2>Good ideas.<br><em>Lost in the scroll.</em></h2>
+        <p>A party brings lots of questions: where, what to do, who to invite. In a long list of conversations, useful details get buried and the same questions come up again.</p>
+      </div>
+      <div class="history-card">
+        <div class="history-top"><span>CONVERSATION HISTORY</span><span>EXAMPLE</span></div>
+        <ol id="history-list"></ol>
+        <div class="history-bottom">So much thinking. Hard to find when you need it.</div>
+      </div>
+    </section>
+
+    <div class="story-layout" id="story">
+      <div class="scene-wrap">
+        <div class="scene-top"><span><i></i> MAP IN MOTION</span><span id="scene-phase">01 / CONNECT</span></div>
+        <div class="scene" id="scene" role="img" aria-label="Illustrative cognition map. Scroll to follow the highlighted ideas; a text explanation follows the map.">
+          <div class="scene-grid" aria-hidden="true"></div>
+          <svg id="connections" aria-hidden="true"></svg>
+          <div id="nodes" aria-hidden="true"></div>
+          <div id="loading" class="loading">Loading the map…</div>
+        </div>
+        <div class="scene-hint" aria-live="polite" aria-atomic="true">
+          <span class="hint-kicker" id="hint-type">CURRENT IDEA</span>
+          <strong id="hint-title">The starting point</strong>
+          <p id="hint-text">Scroll to follow the ideas as they connect.</p>
+        </div>
+        <div class="scene-bottom">
+          <div class="map-legend" aria-label="Map key">
+            <span><i class="legend-active"></i>Current</span>
+            <span><i class="legend-used"></i>Used earlier</span>
+            <span><i class="legend-other"></i>Other ideas</span>
+          </div>
+          <span class="example-label">ILLUSTRATIVE EXAMPLE</span>
+        </div>
+      </div>
+
+      <div class="story-copy">
+        <section class="story-step" data-step="0">
+          <div class="step-number">01 <span>/ 04</span></div>
+          <p class="eyebrow">THE TRANSFORMATION</p>
+          <h2>Make room<br>for <em>connections.</em></h2>
+          <p>Research, guest needs, a schedule and invitation ideas don't have to live in separate chats. Bring them together and see how one decision shapes another.</p>
+          <div class="step-foot"><span>01</span><div></div><span>THE MAP TAKES SHAPE</span></div>
+        </section>
+        <section class="story-step" data-step="1">
+          <div class="step-number">02 <span>/ 04</span></div>
+          <p class="eyebrow">THE COMPOUNDING EFFECT</p>
+          <h2>Let the past<br><em>inform the next.</em></h2>
+          <p>A new question brings the guest list and individual needs into focus. Those details shape the food plan and a more useful answer, ready for the next conversation.</p>
+          <div class="step-foot"><span>02</span><div></div><span>FOLLOW THE SIGNAL</span></div>
+        </section>
+        <section class="story-step" data-step="2">
+          <div class="step-number">03 <span>/ 04</span></div>
+          <p class="eyebrow">GO A LITTLE DEEPER</p>
+          <h2>Find the<br><em>better question.</em></h2>
+          <p>Some ideas deserve a closer look. A sensei is a guide that helps you think an idea through with a question, not a lecture.</p>
+          <button class="text-button" id="open-sensei" type="button" disabled>TRY A CONVERSATION <span aria-hidden="true">↗</span></button>
+          <div class="step-foot"><span>03</span><div></div><span>YOUR TURN</span></div>
+        </section>
+        <section class="story-step" data-step="3">
+          <div class="step-number">04 <span>/ 04</span></div>
+          <p class="eyebrow">BRING IT TOGETHER</p>
+          <h2>See the whole<br><em>picture.</em></h2>
+          <p>As you scroll, the map brings different ideas into focus. Browse the list for more detail. The research checklist, written draft and visual are examples, not results from live tools.</p>
+          <details class="idea-browser">
+            <summary>Browse all <span id="idea-count"></span> ideas</summary>
+            <ul id="idea-list"></ul>
+          </details>
+          <div class="step-foot"><span>04</span><div></div><span>CONNECTED THINKING</span></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="onboarding" id="onboarding">
+      <p class="eyebrow">YOUR THINKING, CONNECTED</p>
+      <h2>Start <em>your map.</em></h2>
+      <p>Begin with a question or goal you want to explore.</p>
+      <button class="primary-button" type="button" disabled aria-describedby="onboarding-note">Get started <span aria-hidden="true">↗</span></button>
+      <p class="onboarding-note" id="onboarding-note">Onboarding link coming soon.</p>
+    </section>
+    <footer><span>COGNITION / MAP STUDY</span><span>MADE FOR MORE CONNECTED THINKING.</span></footer>
+  </main>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top"><span><span class="caption-dot"></span> A CLOSER LOOK</span><button id="close-dialog" type="button" aria-label="Back to map">×</button></div>
+    <div id="dialog-content"></div>
+    <button class="back-button" id="back-to-map" type="button">← &nbsp; Back to map</button>
+  </dialog>
+</body>
+</html>

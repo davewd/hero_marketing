@@ -1,0 +1,74 @@
+{
+  "id": "birthday-party-example",
+  "metadata": {
+    "title": "Plan a child's birthday party",
+    "description": "An illustrative planning scenario. Research, recommendations and artifacts are examples, not results from live tools.",
+    "demoPulsePath": ["e-question-brief", "e-brief-guests", "e-guests-access", "e-access-food", "e-food-answer"],
+    "demoAnswerNodeId": "answer",
+    "demoAnswerEdgeId": "e-food-answer",
+    "storyFocus": {
+      "0": [
+        { "nodeId": "brief", "hint": "The goal gives every part of the plan a shared starting point." },
+        { "nodeId": "venues", "hint": "Research can gather options without losing the original goal." },
+        { "nodeId": "theme", "hint": "A creative direction can connect activities and invitations." }
+      ],
+      "2": [
+        { "nodeId": "question", "hint": "A guide asks what matters before offering an answer." },
+        { "nodeId": "access", "hint": "Another question helps consider what each guest might need." }
+      ],
+      "3": [
+        { "nodeId": "schedule", "hint": "Planning brings the activities and timing together." },
+        { "nodeId": "invite-text", "hint": "A written draft carries the details forward." },
+        { "nodeId": "invite-art", "hint": "An example visual brings the theme to an invitation." },
+        { "nodeId": "answer", "hint": "The joined-up plan becomes a starting point for what comes next." }
+      ]
+    }
+  },
+  "nodes": [
+    { "id": "brief", "type": "objective", "label": "A joyful party", "data": { "seriesPosition": 1, "summary": "Plan a welcoming birthday celebration that feels fun for the child and manageable for the grown-ups.", "position3d": [0, 0, 40], "tool": "Goal", "featured": true } },
+    { "id": "question", "type": "choice", "label": "A new question", "data": { "seriesPosition": 2, "summary": "What could we plan that is fun, inclusive and manageable?", "position3d": [-60, -215, 50], "tool": "Question", "featured": true, "sensei": { "question": "What matters most for this celebration?", "choices": [ { "label": "Making the child feel celebrated", "response": "What is one thing the child loves that could shape the day? Start there, rather than choosing a theme for them." }, { "label": "Keeping the day manageable", "response": "What would you feel comfortable organizing? That limit can help you choose the venue, food and activities." }, { "label": "Helping everyone feel included", "response": "What could you ask caregivers in advance so each guest can take part comfortably?" } ] } } },
+    { "id": "guests", "type": "choice", "label": "Guest list", "data": { "seriesPosition": 3, "summary": "Decide who to invite and check with caregivers about anything guests might need.", "position3d": [-165, -130, -40], "tool": "Planning" } },
+    { "id": "age", "type": "constraint", "label": "Ages and interests", "data": { "seriesPosition": 4, "summary": "Use the child's age and interests to guide activities; neither is assumed in this example.", "position3d": [70, -205, -70], "tool": "Context" } },
+    { "id": "budget", "type": "constraint", "label": "Budget", "data": { "seriesPosition": 5, "summary": "Choose a comfortable spending limit before comparing ideas.", "position3d": [200, -165, 20], "tool": "Planning" } },
+    { "id": "venues", "type": "capability", "label": "Research venues", "data": { "seriesPosition": 6, "summary": "Compare possible local spaces for availability, cost, capacity and accessibility. No live search has been run.", "position3d": [-265, -50, 20], "tool": "Research", "featured": true, "artifact": { "kind": "text", "label": "EXAMPLE RESEARCH CHECKLIST", "content": "Compare location · capacity · cost · access · available dates" } } },
+    { "id": "weather", "type": "constraint", "label": "Weather", "data": { "seriesPosition": 7, "summary": "If any part is outdoors, consider what happens if the weather changes.", "position3d": [-250, 50, -100], "tool": "Research" } },
+    { "id": "venue-choice", "type": "choice", "label": "Choose a space", "data": { "seriesPosition": 8, "summary": "Choose a space after checking the guest count, budget, access and weather options.", "position3d": [-175, 95, 70], "tool": "Decision" } },
+    { "id": "access", "type": "constraint", "label": "Guest needs", "data": { "seriesPosition": 9, "summary": "Ask caregivers about access and food needs rather than guessing.", "position3d": [-270, 160, -30], "tool": "Context", "sensei": { "question": "How could you make the party easier for every guest to enjoy?", "choices": [ { "label": "Ask caregivers privately", "response": "What would be a comfortable way to ask about access or food needs without putting anyone on the spot?" }, { "label": "Offer activity choices", "response": "Could guests choose between a quieter activity and a more active one, without either feeling like a fallback?" }, { "label": "Check the space", "response": "What would you want to confirm about getting in, moving around and taking a break?" } ] } } },
+    { "id": "theme", "type": "choice", "label": "A theme they love", "data": { "seriesPosition": 10, "summary": "Choose a theme with the child. This example uses a make-believe space adventure.", "position3d": [160, -85, -110], "tool": "Creative direction" } },
+    { "id": "games", "type": "action", "label": "Activity ideas", "data": { "seriesPosition": 11, "summary": "Explore age-appropriate activities, including a quieter option. Confirm the activities suit the guests.", "position3d": [270, -85, 30], "tool": "Research" } },
+    { "id": "schedule", "type": "asset", "label": "A simple schedule", "data": { "seriesPosition": 12, "summary": "Arrange arrival, activities, food and pick-up into an easy-to-follow plan.", "position3d": [275, 15, -90], "tool": "Planning", "artifact": { "kind": "text", "label": "EXAMPLE OUTLINE", "content": "Welcome → activity → food → a quiet moment → pick-up" } } },
+    { "id": "food", "type": "action", "label": "Food plan", "data": { "seriesPosition": 13, "summary": "Plan food after checking dietary needs and the venue's rules.", "position3d": [-100, 195, -80], "tool": "Planning" } },
+    { "id": "invite-text", "type": "asset", "label": "Invitation words", "data": { "seriesPosition": 14, "summary": "Draft an invitation with the essential details, leaving placeholders until plans are confirmed.", "position3d": [265, 120, 45], "tool": "Writing", "artifact": { "kind": "text", "label": "EXAMPLE DRAFT", "content": "You're invited on a space adventure! Join us on [date] at [place]. Please RSVP to [contact]." } } },
+    { "id": "invite-art", "type": "asset", "label": "Invitation image", "data": { "seriesPosition": 15, "summary": "A visual direction can bring the theme and invitation together. This is a sample illustration, not an image generated by a live model.", "position3d": [130, 195, -30], "tool": "Image", "featured": true, "artifact": { "kind": "invitation", "label": "EXAMPLE VISUAL · NOT AI-GENERATED", "title": "A little space adventure", "subtitle": "You're invited!", "details": "[date] · [place]" } } },
+    { "id": "shopping", "type": "asset", "label": "Shopping list", "data": { "seriesPosition": 16, "summary": "Combine the activity, food and decoration plans into one list to check against the budget.", "position3d": [-15, 245, 60], "tool": "Planning" } },
+    { "id": "backup", "type": "action", "label": "A backup plan", "data": { "seriesPosition": 17, "summary": "Keep a simple alternative in mind for weather or a change of plans.", "position3d": [-200, 220, 60], "tool": "Planning" } },
+    { "id": "answer", "type": "outcome", "label": "A joined-up plan", "data": { "seriesPosition": 18, "summary": "Bring the decisions together into a useful next step, ready to refine as plans change.", "position3d": [155, 75, 120], "tool": "Answer", "featured": true, "artifact": { "kind": "text", "label": "EXAMPLE NEXT STEP", "content": "Confirm the guest needs, shortlist a space, then adapt the food and activities before sending invitations." } } }
+  ],
+  "edges": [
+    { "id": "e-question-brief", "source": "question", "target": "brief", "type": "informs", "data": { "explanation": "The question clarifies the goal.", "inferred": true } },
+    { "id": "e-brief-guests", "source": "brief", "target": "guests", "type": "informs", "data": { "explanation": "The goal helps shape the guest list.", "inferred": true } },
+    { "id": "e-guests-access", "source": "guests", "target": "access", "type": "informs", "data": { "explanation": "The guest list prompts a check of guest needs.", "inferred": true } },
+    { "id": "e-access-food", "source": "access", "target": "food", "type": "informs", "data": { "explanation": "Guest needs help shape the food plan.", "inferred": true } },
+    { "id": "e-food-answer", "source": "food", "target": "answer", "type": "informs", "data": { "explanation": "The food plan contributes to the joined-up answer.", "inferred": true } },
+    { "id": "e-age-theme", "source": "age", "target": "theme", "type": "informs", "data": { "explanation": "The child's interests inform the theme.", "inferred": true } },
+    { "id": "e-age-games", "source": "age", "target": "games", "type": "informs", "data": { "explanation": "Ages and interests guide the activity search.", "inferred": true } },
+    { "id": "e-budget-venues", "source": "budget", "target": "venues", "type": "informs", "data": { "explanation": "The budget narrows venue research.", "inferred": true } },
+    { "id": "e-guests-venues", "source": "guests", "target": "venues", "type": "informs", "data": { "explanation": "Guest count informs venue research.", "inferred": true } },
+    { "id": "e-venues-choice", "source": "venues", "target": "venue-choice", "type": "informs", "data": { "explanation": "Venue research helps choose a space.", "inferred": true } },
+    { "id": "e-weather-choice", "source": "weather", "target": "venue-choice", "type": "informs", "data": { "explanation": "Weather considerations inform the space choice.", "inferred": true } },
+    { "id": "e-access-choice", "source": "access", "target": "venue-choice", "type": "informs", "data": { "explanation": "Access needs inform the space choice.", "inferred": true } },
+    { "id": "e-weather-backup", "source": "weather", "target": "backup", "type": "informs", "data": { "explanation": "Weather informs the backup plan.", "inferred": true } },
+    { "id": "e-theme-games", "source": "theme", "target": "games", "type": "informs", "data": { "explanation": "The theme can inspire activities.", "inferred": true } },
+    { "id": "e-access-games", "source": "access", "target": "games", "type": "informs", "data": { "explanation": "Guest needs help shape inclusive activity options.", "inferred": true } },
+    { "id": "e-games-schedule", "source": "games", "target": "schedule", "type": "informs", "data": { "explanation": "Chosen activities fit into the schedule.", "inferred": true } },
+    { "id": "e-venue-schedule", "source": "venue-choice", "target": "schedule", "type": "informs", "data": { "explanation": "The space affects the schedule.", "inferred": true } },
+    { "id": "e-theme-art", "source": "theme", "target": "invite-art", "type": "informs", "data": { "explanation": "The theme informs the visual direction.", "inferred": true } },
+    { "id": "e-theme-words", "source": "theme", "target": "invite-text", "type": "informs", "data": { "explanation": "The theme can inform the invitation wording.", "inferred": true } },
+    { "id": "e-venue-words", "source": "venue-choice", "target": "invite-text", "type": "informs", "data": { "explanation": "The chosen space provides a detail for the invitation.", "inferred": true } },
+    { "id": "e-words-art", "source": "invite-text", "target": "invite-art", "type": "informs", "data": { "explanation": "The invitation wording informs the visual layout.", "inferred": true } },
+    { "id": "e-food-shopping", "source": "food", "target": "shopping", "type": "informs", "data": { "explanation": "The food plan contributes to the shopping list.", "inferred": true } },
+    { "id": "e-games-shopping", "source": "games", "target": "shopping", "type": "informs", "data": { "explanation": "Activities contribute supplies to the shopping list.", "inferred": true } },
+    { "id": "e-budget-shopping", "source": "budget", "target": "shopping", "type": "informs", "data": { "explanation": "The budget guides shopping choices.", "inferred": true } },
+    { "id": "e-schedule-answer", "source": "schedule", "target": "answer", "type": "informs", "data": { "explanation": "The schedule contributes to the joined-up plan.", "inferred": true } }
+  ]
+}
