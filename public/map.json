@@ -1,74 +1,223 @@
 {
   "id": "birthday-party-example",
   "metadata": {
-    "title": "Plan a child's birthday party",
-    "description": "An illustrative planning scenario. Research, recommendations and artifacts are examples, not results from live tools.",
-    "demoPulsePath": ["e-question-brief", "e-brief-guests", "e-guests-access", "e-access-food", "e-food-answer"],
+    "title": "Plan a space birthday party",
+    "description": "A worked example: one set of shared nodes drives the theme, guest list, venue, invitation, decorations and shopping. Details and costs are samples, not live results.",
+    "demoPulsePath": [
+      "e-age-brief",
+      "e-brief-research",
+      "e-research-theme",
+      "e-theme-invite",
+      "e-invite-rsvp",
+      "e-rsvp-food",
+      "e-food-shopping",
+      "e-shopping-answer"
+    ],
     "demoAnswerNodeId": "answer",
-    "demoAnswerEdgeId": "e-food-answer",
+    "demoAnswerEdgeId": "e-shopping-answer",
     "storyFocus": {
       "0": [
-        { "nodeId": "brief", "hint": "The goal gives every part of the plan a shared starting point." },
-        { "nodeId": "venues", "hint": "Research can gather options without losing the original goal." },
-        { "nodeId": "theme", "hint": "A creative direction can connect activities and invitations." }
+        { "nodeId": "age", "hint": "Start with a few simple inputs." },
+        { "nodeId": "brief", "hint": "Set the facts once." },
+        { "nodeId": "research", "hint": "Research a theme against those facts." },
+        { "nodeId": "theme", "hint": "Keep one look for everything." }
       ],
       "2": [
-        { "nodeId": "question", "hint": "A guide asks what matters before offering an answer." },
-        { "nodeId": "access", "hint": "Another question helps consider what each guest might need." }
+        { "nodeId": "guests", "hint": "One list feeds invites, food and bags." },
+        { "nodeId": "venue", "hint": "The same facts filter venues." }
       ],
       "3": [
-        { "nodeId": "schedule", "hint": "Planning brings the activities and timing together." },
-        { "nodeId": "invite-text", "hint": "A written draft carries the details forward." },
-        { "nodeId": "invite-art", "hint": "An example visual brings the theme to an invitation." },
-        { "nodeId": "answer", "hint": "The joined-up plan becomes a starting point for what comes next." }
+        { "nodeId": "invite", "hint": "The invitation assembles itself from earlier decisions." },
+        { "nodeId": "shopping", "hint": "Every choice lands in one budget." },
+        { "nodeId": "answer", "hint": "A dated plan you can act on." }
       ]
     }
   },
   "nodes": [
-    { "id": "brief", "type": "objective", "label": "A joyful party", "data": { "seriesPosition": 1, "summary": "Plan a welcoming birthday celebration that feels fun for the child and manageable for the grown-ups.", "position3d": [0, 0, 40], "tool": "Goal", "featured": true } },
-    { "id": "question", "type": "choice", "label": "A new question", "data": { "seriesPosition": 2, "summary": "What could we plan that is fun, inclusive and manageable?", "position3d": [-60, -215, 50], "tool": "Question", "featured": true, "sensei": { "question": "What matters most for this celebration?", "choices": [ { "label": "Making the child feel celebrated", "response": "What is one thing the child loves that could shape the day? Start there, rather than choosing a theme for them." }, { "label": "Keeping the day manageable", "response": "What would you feel comfortable organizing? That limit can help you choose the venue, food and activities." }, { "label": "Helping everyone feel included", "response": "What could you ask caregivers in advance so each guest can take part comfortably?" } ] } } },
-    { "id": "guests", "type": "choice", "label": "Guest list", "data": { "seriesPosition": 3, "summary": "Decide who to invite and check with caregivers about anything guests might need.", "position3d": [-165, -130, -40], "tool": "Planning" } },
-    { "id": "age", "type": "constraint", "label": "Ages and interests", "data": { "seriesPosition": 4, "summary": "Use the child's age and interests to guide activities; neither is assumed in this example.", "position3d": [70, -205, -70], "tool": "Context" } },
-    { "id": "budget", "type": "constraint", "label": "Budget", "data": { "seriesPosition": 5, "summary": "Choose a comfortable spending limit before comparing ideas.", "position3d": [200, -165, 20], "tool": "Planning" } },
-    { "id": "venues", "type": "capability", "label": "Research venues", "data": { "seriesPosition": 6, "summary": "Compare possible local spaces for availability, cost, capacity and accessibility. No live search has been run.", "position3d": [-265, -50, 20], "tool": "Research", "featured": true, "artifact": { "kind": "text", "label": "EXAMPLE RESEARCH CHECKLIST", "content": "Compare location · capacity · cost · access · available dates" } } },
-    { "id": "weather", "type": "constraint", "label": "Weather", "data": { "seriesPosition": 7, "summary": "If any part is outdoors, consider what happens if the weather changes.", "position3d": [-250, 50, -100], "tool": "Research" } },
-    { "id": "venue-choice", "type": "choice", "label": "Choose a space", "data": { "seriesPosition": 8, "summary": "Choose a space after checking the guest count, budget, access and weather options.", "position3d": [-175, 95, 70], "tool": "Decision" } },
-    { "id": "access", "type": "constraint", "label": "Guest needs", "data": { "seriesPosition": 9, "summary": "Ask caregivers about access and food needs rather than guessing.", "position3d": [-270, 160, -30], "tool": "Context", "sensei": { "question": "How could you make the party easier for every guest to enjoy?", "choices": [ { "label": "Ask caregivers privately", "response": "What would be a comfortable way to ask about access or food needs without putting anyone on the spot?" }, { "label": "Offer activity choices", "response": "Could guests choose between a quieter activity and a more active one, without either feeling like a fallback?" }, { "label": "Check the space", "response": "What would you want to confirm about getting in, moving around and taking a break?" } ] } } },
-    { "id": "theme", "type": "choice", "label": "A theme they love", "data": { "seriesPosition": 10, "summary": "Choose a theme with the child. This example uses a make-believe space adventure.", "position3d": [160, -85, -110], "tool": "Creative direction" } },
-    { "id": "games", "type": "action", "label": "Activity ideas", "data": { "seriesPosition": 11, "summary": "Explore age-appropriate activities, including a quieter option. Confirm the activities suit the guests.", "position3d": [270, -85, 30], "tool": "Research" } },
-    { "id": "schedule", "type": "asset", "label": "A simple schedule", "data": { "seriesPosition": 12, "summary": "Arrange arrival, activities, food and pick-up into an easy-to-follow plan.", "position3d": [275, 15, -90], "tool": "Planning", "artifact": { "kind": "text", "label": "EXAMPLE OUTLINE", "content": "Welcome → activity → food → a quiet moment → pick-up" } } },
-    { "id": "food", "type": "action", "label": "Food plan", "data": { "seriesPosition": 13, "summary": "Plan food after checking dietary needs and the venue's rules.", "position3d": [-100, 195, -80], "tool": "Planning" } },
-    { "id": "invite-text", "type": "asset", "label": "Invitation words", "data": { "seriesPosition": 14, "summary": "Draft an invitation with the essential details, leaving placeholders until plans are confirmed.", "position3d": [265, 120, 45], "tool": "Writing", "artifact": { "kind": "text", "label": "EXAMPLE DRAFT", "content": "You're invited on a space adventure! Join us on [date] at [place]. Please RSVP to [contact]." } } },
-    { "id": "invite-art", "type": "asset", "label": "Invitation image", "data": { "seriesPosition": 15, "summary": "A visual direction can bring the theme and invitation together. This is a sample illustration, not an image generated by a live model.", "position3d": [130, 195, -30], "tool": "Image", "featured": true, "artifact": { "kind": "invitation", "label": "EXAMPLE VISUAL · NOT AI-GENERATED", "title": "A little space adventure", "subtitle": "You're invited!", "details": "[date] · [place]" } } },
-    { "id": "shopping", "type": "asset", "label": "Shopping list", "data": { "seriesPosition": 16, "summary": "Combine the activity, food and decoration plans into one list to check against the budget.", "position3d": [-15, 245, 60], "tool": "Planning" } },
-    { "id": "backup", "type": "action", "label": "A backup plan", "data": { "seriesPosition": 17, "summary": "Keep a simple alternative in mind for weather or a change of plans.", "position3d": [-200, 220, 60], "tool": "Planning" } },
-    { "id": "answer", "type": "outcome", "label": "A joined-up plan", "data": { "seriesPosition": 18, "summary": "Bring the decisions together into a useful next step, ready to refine as plans change.", "position3d": [155, 75, 120], "tool": "Answer", "featured": true, "artifact": { "kind": "text", "label": "EXAMPLE NEXT STEP", "content": "Confirm the guest needs, shortlist a space, then adapt the food and activities before sending invitations." } } }
+    {
+      "id": "age", "type": "constraint", "label": "Child's age",
+      "data": {
+        "summary": "Input. Change the child's age here.", "position3d": [-200, 100, 150], "tool": "Input",
+        "input": { "value": 7, "valueType": "number" },
+        "artifact": { "kind": "text", "label": "INPUT", "content": "7" },
+        "seriesPosition": 1
+      }
+    },
+    {
+      "id": "date", "type": "constraint", "label": "Party date and time",
+      "data": {
+        "summary": "Input. Change the party date and time here.", "position3d": [-100, 160, 150], "tool": "Input",
+        "input": { "value": "2027-03-13 10:00–12:00", "valueType": "datetime" },
+        "artifact": { "kind": "text", "label": "INPUT", "content": "2027-03-13 10:00–12:00" },
+        "seriesPosition": 2
+      }
+    },
+    {
+      "id": "headcount", "type": "constraint", "label": "Number of children",
+      "data": {
+        "summary": "Input. Change the number of children here.", "position3d": [0, 200, 150], "tool": "Input",
+        "input": { "value": 10, "valueType": "number" },
+        "artifact": { "kind": "text", "label": "INPUT", "content": "10" },
+        "seriesPosition": 3
+      }
+    },
+    {
+      "id": "budget", "type": "constraint", "label": "Budget (A$)",
+      "data": {
+        "summary": "Input. Change the budget here.", "position3d": [100, 160, 150], "tool": "Input",
+        "input": { "value": 450, "valueType": "currency" },
+        "artifact": { "kind": "text", "label": "INPUT", "content": "450" },
+        "seriesPosition": 4
+      }
+    },
+    {
+      "id": "suburb", "type": "constraint", "label": "Suburb",
+      "data": {
+        "summary": "Input. Change the suburb here.", "position3d": [200, 100, 150], "tool": "Input",
+        "input": { "value": "", "valueType": "text" },
+        "artifact": { "kind": "text", "label": "INPUT", "content": "To fill in" },
+        "seriesPosition": 5
+      }
+    },
+    {
+      "id": "brief", "type": "objective", "label": "Party brief",
+      "data": {
+        "seriesPosition": 6, "summary": "Collects the inputs that everything else uses.", "position3d": [0, 0, 40],
+        "tool": "Goal", "featured": true,
+        "artifact": { "kind": "text", "label": "SAMPLE BRIEF", "content": "Turning [age] · [date and time] · [number] children · Budget [budget] · Near [suburb]" },
+        "sensei": {
+          "question": "What matters most on the day?",
+          "choices": [
+            { "label": "The child feels celebrated", "response": "Ask them for three things they love right now, and start the theme there." },
+            { "label": "It stays easy to run", "response": "Aim for two hours, one outdoor spot and three activities." },
+            { "label": "Everyone can join in", "response": "Ask parents about food and access needs when you invite them." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "research", "type": "capability", "label": "Research the theme",
+      "data": {
+        "seriesPosition": 7, "summary": "Gather ideas, then keep only what you can make, buy or run.", "position3d": [-200, -150, 0],
+        "tool": "Research", "featured": true,
+        "artifact": { "kind": "text", "label": "SAMPLE NOTES", "content": "Space: planets, rockets, astronaut training, moon rocks, mission badges. Skip: costly hire costumes." }
+      }
+    },
+    {
+      "id": "theme", "type": "choice", "label": "Theme kit: Space mission",
+      "data": {
+        "seriesPosition": 8, "summary": "One shared look and story for invitations, decorations, food and games.", "position3d": [-40, -120, -60],
+        "tool": "Creative direction", "featured": true,
+        "artifact": { "kind": "text", "label": "THEME KIT", "content": "Name: Mission to Mars · Colours: navy, orange, silver · Motifs: rocket, planet, star · Guests are 'cadets'" }
+      }
+    },
+    {
+      "id": "guests", "type": "asset", "label": "Guest list",
+      "data": {
+        "seriesPosition": 9, "summary": "One list for invitations, RSVPs, food numbers and party bags.", "position3d": [-220, 60, 30],
+        "tool": "List", "featured": true,
+        "artifact": { "kind": "text", "label": "GUEST TRACKER", "content": "One row per child: name | parent contact | invited ☐ | RSVP ☐ | food/access needs" }
+      }
+    },
+    {
+      "id": "rsvp", "type": "constraint", "label": "RSVPs and needs",
+      "data": {
+        "seriesPosition": 10, "summary": "Replies due two weeks before the party set final numbers and food rules.", "position3d": [-180, 170, -40],
+        "tool": "Tracking",
+        "artifact": { "kind": "text", "label": "TO FILL IN", "content": "Planning number: [number] · Confirmed: __ · Allergies: __ · Access needs: __" }
+      }
+    },
+    {
+      "id": "venue", "type": "choice", "label": "Find a venue",
+      "data": {
+        "seriesPosition": 11, "summary": "Compare spaces against numbers, budget, access and wet weather.", "position3d": [80, -200, 50],
+        "tool": "Research", "featured": true,
+        "artifact": { "kind": "text", "label": "COMPARE (NOT LIVE DATA)", "content": "Near [suburb] · Park shelter: check booking, toilets, shade · Community hall: check hire fee · Home: check space. Book 6 weeks ahead." }
+      }
+    },
+    {
+      "id": "decor", "type": "asset", "label": "Decorations",
+      "data": {
+        "seriesPosition": 12, "summary": "Built from the theme kit and sized to the venue.", "position3d": [190, -90, -50],
+        "tool": "Planning",
+        "artifact": { "kind": "text", "label": "LIST", "content": "Navy tablecloths · orange and silver balloons · cardboard rocket photo spot · hanging paper planets" }
+      }
+    },
+    {
+      "id": "activities", "type": "action", "label": "Activities",
+      "data": {
+        "seriesPosition": 13, "summary": "Three games that tell the mission story, one of them quiet.", "position3d": [230, 20, 40],
+        "tool": "Planning",
+        "artifact": { "kind": "text", "label": "RUN SHEET", "content": "Astronaut training course · Moon rock hunt · Design your mission badge (quiet)" }
+      }
+    },
+    {
+      "id": "food", "type": "action", "label": "Food and cake",
+      "data": {
+        "seriesPosition": 14, "summary": "Themed food, checked against what parents tell you.", "position3d": [-30, 190, 60],
+        "tool": "Planning",
+        "artifact": { "kind": "text", "label": "MENU", "content": "Fruit rockets · star sandwiches · popcorn 'asteroids' · planet cake · water" }
+      }
+    },
+    {
+      "id": "invite", "type": "asset", "label": "Invitation",
+      "data": {
+        "seriesPosition": 15, "summary": "Pulls the look from the theme kit and the details from the brief and venue.", "position3d": [60, 90, 110],
+        "tool": "Writing", "featured": true,
+        "artifact": {
+          "kind": "invitation", "label": "DRAFT INVITATION", "title": "Mission to Mars",
+          "subtitle": "Cadet, you're needed! [Name] is turning [age]",
+          "details": "[date and time] · [venue] · RSVP by [2 weeks before] to [contact], with any food or access needs"
+        }
+      }
+    },
+    {
+      "id": "shopping", "type": "asset", "label": "Shopping list and budget",
+      "data": {
+        "seriesPosition": 16, "summary": "Decorations, food, activities and bags in one costed list.", "position3d": [140, 170, -20],
+        "tool": "Budget",
+        "artifact": { "kind": "text", "label": "ESTIMATES", "content": "Venue 80 · Food 130 · Cake 70 · Decorations 60 · Activities 35 · Party bags 40 = A$415 · Check against [budget]" }
+      }
+    },
+    {
+      "id": "answer", "type": "outcome", "label": "Party plan",
+      "data": {
+        "seriesPosition": 17, "summary": "What to do next, in order.", "position3d": [190, 110, 90],
+        "tool": "Answer", "featured": true,
+        "artifact": { "kind": "text", "label": "ACTION PLAN", "content": "1. Fill in the inputs 2. Book venue 6 weeks ahead 3. Send invites 4 weeks ahead 4. Close RSVPs 2 weeks ahead 5. Shop 1 week ahead 6. Party day" }
+      }
+    }
   ],
   "edges": [
-    { "id": "e-question-brief", "source": "question", "target": "brief", "type": "informs", "data": { "explanation": "The question clarifies the goal.", "inferred": true } },
-    { "id": "e-brief-guests", "source": "brief", "target": "guests", "type": "informs", "data": { "explanation": "The goal helps shape the guest list.", "inferred": true } },
-    { "id": "e-guests-access", "source": "guests", "target": "access", "type": "informs", "data": { "explanation": "The guest list prompts a check of guest needs.", "inferred": true } },
-    { "id": "e-access-food", "source": "access", "target": "food", "type": "informs", "data": { "explanation": "Guest needs help shape the food plan.", "inferred": true } },
-    { "id": "e-food-answer", "source": "food", "target": "answer", "type": "informs", "data": { "explanation": "The food plan contributes to the joined-up answer.", "inferred": true } },
-    { "id": "e-age-theme", "source": "age", "target": "theme", "type": "informs", "data": { "explanation": "The child's interests inform the theme.", "inferred": true } },
-    { "id": "e-age-games", "source": "age", "target": "games", "type": "informs", "data": { "explanation": "Ages and interests guide the activity search.", "inferred": true } },
-    { "id": "e-budget-venues", "source": "budget", "target": "venues", "type": "informs", "data": { "explanation": "The budget narrows venue research.", "inferred": true } },
-    { "id": "e-guests-venues", "source": "guests", "target": "venues", "type": "informs", "data": { "explanation": "Guest count informs venue research.", "inferred": true } },
-    { "id": "e-venues-choice", "source": "venues", "target": "venue-choice", "type": "informs", "data": { "explanation": "Venue research helps choose a space.", "inferred": true } },
-    { "id": "e-weather-choice", "source": "weather", "target": "venue-choice", "type": "informs", "data": { "explanation": "Weather considerations inform the space choice.", "inferred": true } },
-    { "id": "e-access-choice", "source": "access", "target": "venue-choice", "type": "informs", "data": { "explanation": "Access needs inform the space choice.", "inferred": true } },
-    { "id": "e-weather-backup", "source": "weather", "target": "backup", "type": "informs", "data": { "explanation": "Weather informs the backup plan.", "inferred": true } },
-    { "id": "e-theme-games", "source": "theme", "target": "games", "type": "informs", "data": { "explanation": "The theme can inspire activities.", "inferred": true } },
-    { "id": "e-access-games", "source": "access", "target": "games", "type": "informs", "data": { "explanation": "Guest needs help shape inclusive activity options.", "inferred": true } },
-    { "id": "e-games-schedule", "source": "games", "target": "schedule", "type": "informs", "data": { "explanation": "Chosen activities fit into the schedule.", "inferred": true } },
-    { "id": "e-venue-schedule", "source": "venue-choice", "target": "schedule", "type": "informs", "data": { "explanation": "The space affects the schedule.", "inferred": true } },
-    { "id": "e-theme-art", "source": "theme", "target": "invite-art", "type": "informs", "data": { "explanation": "The theme informs the visual direction.", "inferred": true } },
-    { "id": "e-theme-words", "source": "theme", "target": "invite-text", "type": "informs", "data": { "explanation": "The theme can inform the invitation wording.", "inferred": true } },
-    { "id": "e-venue-words", "source": "venue-choice", "target": "invite-text", "type": "informs", "data": { "explanation": "The chosen space provides a detail for the invitation.", "inferred": true } },
-    { "id": "e-words-art", "source": "invite-text", "target": "invite-art", "type": "informs", "data": { "explanation": "The invitation wording informs the visual layout.", "inferred": true } },
-    { "id": "e-food-shopping", "source": "food", "target": "shopping", "type": "informs", "data": { "explanation": "The food plan contributes to the shopping list.", "inferred": true } },
-    { "id": "e-games-shopping", "source": "games", "target": "shopping", "type": "informs", "data": { "explanation": "Activities contribute supplies to the shopping list.", "inferred": true } },
-    { "id": "e-budget-shopping", "source": "budget", "target": "shopping", "type": "informs", "data": { "explanation": "The budget guides shopping choices.", "inferred": true } },
-    { "id": "e-schedule-answer", "source": "schedule", "target": "answer", "type": "informs", "data": { "explanation": "The schedule contributes to the joined-up plan.", "inferred": true } }
+    { "id": "e-brief-research", "source": "brief", "target": "research", "type": "informs", "data": { "explanation": "Age and budget limit which ideas are worth keeping.", "inferred": false } },
+    { "id": "e-research-theme", "source": "research", "target": "theme", "type": "informs", "data": { "explanation": "Research is narrowed into one theme kit.", "inferred": false } },
+    { "id": "e-brief-guests", "source": "brief", "target": "guests", "type": "informs", "data": { "explanation": "The head count sets the size of the list.", "inferred": false } },
+    { "id": "e-brief-venue", "source": "brief", "target": "venue", "type": "informs", "data": { "explanation": "Date, numbers and budget filter venues.", "inferred": false } },
+    { "id": "e-guests-venue", "source": "guests", "target": "venue", "type": "informs", "data": { "explanation": "The venue must fit the group.", "inferred": false } },
+    { "id": "e-theme-invite", "source": "theme", "target": "invite", "type": "informs", "data": { "explanation": "Name, colours and motifs set the design.", "inferred": false } },
+    { "id": "e-brief-invite", "source": "brief", "target": "invite", "type": "informs", "data": { "explanation": "Date and time go on the invitation.", "inferred": false } },
+    { "id": "e-venue-invite", "source": "venue", "target": "invite", "type": "informs", "data": { "explanation": "The booked address goes on the invitation.", "inferred": false } },
+    { "id": "e-guests-invite", "source": "guests", "target": "invite", "type": "informs", "data": { "explanation": "The list says who receives it.", "inferred": false } },
+    { "id": "e-invite-rsvp", "source": "invite", "target": "rsvp", "type": "informs", "data": { "explanation": "The invitation asks for replies and needs.", "inferred": false } },
+    { "id": "e-theme-decor", "source": "theme", "target": "decor", "type": "informs", "data": { "explanation": "Decorations use the same colours and motifs.", "inferred": false } },
+    { "id": "e-venue-decor", "source": "venue", "target": "decor", "type": "informs", "data": { "explanation": "Space and rules limit what can go up.", "inferred": false } },
+    { "id": "e-theme-activities", "source": "theme", "target": "activities", "type": "informs", "data": { "explanation": "Games follow the mission story.", "inferred": false } },
+    { "id": "e-venue-activities", "source": "venue", "target": "activities", "type": "informs", "data": { "explanation": "The space decides which games can run.", "inferred": false } },
+    { "id": "e-theme-food", "source": "theme", "target": "food", "type": "informs", "data": { "explanation": "The theme shapes food and cake.", "inferred": false } },
+    { "id": "e-rsvp-food", "source": "rsvp", "target": "food", "type": "informs", "data": { "explanation": "Numbers and allergies set the menu.", "inferred": false } },
+    { "id": "e-decor-shopping", "source": "decor", "target": "shopping", "type": "informs", "data": { "explanation": "Adds decoration items.", "inferred": false } },
+    { "id": "e-activities-shopping", "source": "activities", "target": "shopping", "type": "informs", "data": { "explanation": "Adds game supplies.", "inferred": false } },
+    { "id": "e-food-shopping", "source": "food", "target": "shopping", "type": "informs", "data": { "explanation": "Adds food and cake.", "inferred": false } },
+    { "id": "e-rsvp-shopping", "source": "rsvp", "target": "shopping", "type": "informs", "data": { "explanation": "Final numbers set quantities and bags.", "inferred": false } },
+    { "id": "e-brief-shopping", "source": "brief", "target": "shopping", "type": "informs", "data": { "explanation": "The budget caps the total.", "inferred": false } },
+    { "id": "e-shopping-answer", "source": "shopping", "target": "answer", "type": "informs", "data": { "explanation": "Costs and purchases.", "inferred": false } },
+    { "id": "e-venue-answer", "source": "venue", "target": "answer", "type": "informs", "data": { "explanation": "Booking and location.", "inferred": false } },
+    { "id": "e-activities-answer", "source": "activities", "target": "answer", "type": "informs", "data": { "explanation": "The running order.", "inferred": false } },
+    { "id": "e-invite-answer", "source": "invite", "target": "answer", "type": "informs", "data": { "explanation": "Send and reply dates.", "inferred": false } },
+    { "id": "e-age-brief", "source": "age", "target": "brief", "type": "informs", "data": { "explanation": "Child's age feeds the party brief.", "inferred": false } },
+    { "id": "e-date-brief", "source": "date", "target": "brief", "type": "informs", "data": { "explanation": "Party date and time feeds the party brief.", "inferred": false } },
+    { "id": "e-headcount-brief", "source": "headcount", "target": "brief", "type": "informs", "data": { "explanation": "Number of children feeds the party brief.", "inferred": false } },
+    { "id": "e-budget-brief", "source": "budget", "target": "brief", "type": "informs", "data": { "explanation": "Budget (A$) feeds the party brief.", "inferred": false } },
+    { "id": "e-suburb-brief", "source": "suburb", "target": "brief", "type": "informs", "data": { "explanation": "Suburb feeds the party brief.", "inferred": false } }
   ]
 }
